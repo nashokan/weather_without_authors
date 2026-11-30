@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Without Authors: A Devil's Dictionary of AI</title>
+<meta name="description" content="A devil's dictionary of eight words we use for AI, and the people and places they leave out. By Nikhil Ashokan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#E4E9EC;
+  --page:#EEF1F2;
+  --ink:#18222C;
+  --fogtext:#5F6C76;
+  --cobalt:#2340A6;
+  --rule:#C6CFD5;
+  --serif:"Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --display:"Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --sans:"Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --measure:38rem;
+}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--serif);font-size:1.125rem;line-height:1.7}
+a{color:var(--cobalt);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar: the institutional voice */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  padding:.85rem clamp(1.1rem,4vw,3rem);background:rgba(238,241,242,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.875rem}
+.bar .home{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:480px){ .bar{font-size:.8rem} .bar nav{gap:.9rem} }
+.bar nav{display:flex;gap:1.4rem}
+.bar nav a{color:var(--fogtext);text-decoration:none}
+.bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--ink)}
+
+/* layout */
+main{padding:0 clamp(1.1rem,4vw,3rem) 5rem}
+.col{max-width:var(--measure);margin-left:max(0px,calc((100vw - 64rem)/2))}
+@media (min-width:1100px){ .col{margin-left:calc((100vw - 58rem)/2 - 4rem)} }
+.page{padding-top:4.2rem}
+#w-home{padding-top:0}
+.js .page[hidden]{display:none}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.2;margin:3rem 0 .8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin:0 calc(-1 * clamp(1.1rem,4vw,3rem));
+  padding:clamp(4.5rem,12vw,9rem) clamp(1.1rem,4vw,3rem) clamp(3.5rem,8vw,6rem);
+  background:linear-gradient(180deg,#D3DBE0 0%,#E1E7EA 60%,var(--page) 100%)}
+.hero .col{position:relative}
+.hero h1{position:relative;z-index:1}
+.hero .meta{position:relative;z-index:3}
+#words{scroll-margin-top:5rem}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,10.5vw,8rem);line-height:.92;margin:0;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);margin:1.6rem 0 .2rem}
+.hero .by{font-family:var(--sans);font-size:.9rem;color:var(--fogtext);margin:0}
+.hero .fogfield{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.85;
+  background-image:var(--fog),var(--fog);background-size:420px 420px,900px 900px;
+  animation:drift 90s linear infinite;mix-blend-mode:normal}
+@keyframes drift{from{background-position:0 0,0 0}to{background-position:420px 0,-900px 0}}
+
+.lede{font-size:1.25rem;line-height:1.65}
+ol.steps{padding-left:1.3rem;margin:0 0 1rem}
+ol.steps li{margin:.3rem 0;padding-left:.3rem}
+.note{font-family:var(--sans);font-size:.875rem;color:var(--fogtext)}
+
+/* index of words */
+.index{list-style:none;padding:0;margin:1rem 0 0;border-top:1px solid var(--rule)}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:minmax(8.5rem,11rem) 1fr;gap:.2rem 1.2rem;padding:1rem 0;text-decoration:none;color:var(--ink)}
+.index .hw{font-family:var(--display);font-size:1.6rem;line-height:1.1}
+.index .ps{display:block;font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--fogtext)}
+.index .dd{color:var(--cobalt);font-style:italic;line-height:1.5;align-self:center}
+.index a:hover .hw{color:var(--cobalt)}
+@media (max-width:560px){ .index a{grid-template-columns:1fr} }
+
+/* thumb index (desktop) */
+.thumb{display:none}
+@media (min-width:1100px){
+  .thumb{display:block;position:fixed;right:clamp(1.5rem,4vw,3.5rem);top:7rem;z-index:10;font-family:var(--serif);font-size:.95rem}
+  .thumb p{font-family:var(--sans);font-size:.78rem;color:var(--fogtext);margin:0 0 .6rem}
+  .thumb ul{list-style:none;margin:0;padding:0 0 0 .9rem;border-left:1px solid var(--rule)}
+  .thumb li{margin:.15rem 0}
+  .thumb a{color:var(--fogtext);text-decoration:none;font-style:italic}
+  .thumb a:hover{color:var(--ink)}
+  .thumb a[aria-current="page"]{color:var(--cobalt);font-style:normal;position:relative}
+  .thumb a[aria-current="page"]::before{content:"";position:absolute;left:-1.05rem;top:.2em;bottom:.2em;width:3px;background:var(--cobalt)}
+}
+
+/* entry */
+.entry header{margin-bottom:2rem}
+.headword{font-family:var(--display);font-weight:400;font-size:clamp(3rem,9vw,5.4rem);line-height:1;margin:0}
+.pron{font-family:var(--serif);font-size:1.05rem;margin:.6rem 0 0;color:var(--fogtext)}
+.pron i{color:var(--ink)}
+.def{margin:0 0 1.6rem}
+.def .lab{display:block;font-family:var(--sans);font-size:.8rem;color:var(--fogtext);margin-bottom:.25rem}
+.official p{font-family:var(--sans);font-size:1rem;line-height:1.6;color:#3A4651;margin:0}
+.official cite{font-style:normal;color:var(--fogtext)}
+.devil{position:relative}
+.devil p{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.4;color:var(--cobalt);margin:0}
+.devil p b{font-weight:700}
+.devil .sig{display:block;font-style:italic;font-size:.95rem;color:var(--cobalt);text-align:right;margin-top:.4rem;opacity:.85}
+.usage{border-left:2px solid var(--rule);padding-left:1rem;margin:0 0 2.2rem}
+.usage .lab{font-family:var(--sans);font-size:.8rem;color:var(--fogtext);display:block}
+
+/* figures */
+figure{margin:0 0 2.2rem}
+figcaption{font-family:var(--sans);font-size:.82rem;line-height:1.5;color:var(--fogtext);margin-top:.55rem}
+figcaption a{color:inherit}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 2.2rem;
+  max-width:46rem}
+.pair figure{margin:0}
+.pair .tag{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--ink);margin:0 0 .45rem}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#D7DEE2}
+.pair img.contain{object-fit:contain;background:#fff}
+@media (max-width:560px){ .pair{grid-template-columns:1fr} }
+.pair:has(.own.gone){grid-template-columns:1fr;max-width:var(--measure)}
+.single img{max-height:34rem;width:auto;background:#D7DEE2}
+.img-missing img{display:none}
+.img-missing .missing{display:block}
+.missing{display:none;font-family:var(--sans);font-size:.85rem;padding:1.2rem;border:1px dashed var(--rule);color:var(--fogtext)}
+.own.gone{display:none}
+
+/* the cabinet (Autonomous) */
+.cabinet{max-width:34rem}
+.cabinet .frame{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--rule)}
+.cabinet .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .9s ease}
+.cabinet .frame .inside{opacity:0}
+.cabinet.open .frame .inside{opacity:1}
+.cabinet.open .frame .outside{opacity:0}
+.cabinet .cap-in{display:none}
+.cabinet.open .cap-in{display:inline}
+.cabinet.open .cap-out{display:none}
+
+/* buttons: institutional voice */
+.btn{font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--cobalt);background:transparent;border:1px solid var(--cobalt);
+  padding:.55rem 1rem;border-radius:2px;cursor:pointer;margin-top:.8rem}
+.btn:hover{background:var(--cobalt);color:#fff}
+
+/* what it hides: the mist */
+.hides{position:relative;margin:2.6rem 0 2rem;padding-top:1.4rem;border-top:1px solid var(--ink)}
+.hides h2{margin:0 0 .2rem;font-size:1.6rem}
+.hides .clear{margin:0 0 1.4rem}
+.hides .body{position:relative}
+.hides .content{transition:filter 1.4s ease, opacity 1.4s ease}
+.js .hides:not(.clear-sky) .content{filter:blur(7px);opacity:.75;user-select:none}
+.hides .veil{display:none}
+.js .hides .veil{display:block;position:absolute;inset:-1.5rem -1rem;z-index:3;cursor:pointer;
+  background-color:rgba(238,241,242,.35);
+  background-image:var(--fog),var(--fog);background-size:360px 360px,760px 760px;
+  animation:drift2 70s linear infinite;transition:opacity 1.6s ease, transform 1.6s ease, visibility 0s linear 1.6s}
+@keyframes drift2{from{background-position:0 0,0 0}to{background-position:360px 0,-760px 0}}
+.js .hides.clear-sky .veil{opacity:0;transform:translateX(6%) scale(1.04);visibility:hidden}
+.src{font-family:var(--sans);font-size:.85rem;line-height:1.55;color:var(--fogtext);margin-top:1.4rem}
+.src i{font-style:italic}
+
+/* Mist: the chain that fades */
+.chain{list-style:none;margin:0 0 2.2rem;padding:0;max-width:30rem;counter-reset:none}
+.chain li{position:relative;padding:.35rem 0 .35rem 1.6rem;font-family:var(--serif)}
+.chain li::before{content:"";position:absolute;left:.35rem;top:0;bottom:0;border-left:1px dotted var(--fogtext)}
+.chain li::after{content:"";position:absolute;left:0;top:.95em;width:.75rem;height:.75rem;border-radius:50%;background:var(--cobalt)}
+.chain li:first-child::before{top:.95em}
+.chain li:last-child::before{bottom:auto;height:.95em}
+.chain li:nth-child(1){opacity:1}
+.chain li:nth-child(2){opacity:.86}
+.chain li:nth-child(3){opacity:.72}
+.chain li:nth-child(4){opacity:.6}
+.chain li:nth-child(5){opacity:.48}
+.chain li:nth-child(6){opacity:.42}
+.chain li:nth-child(7){opacity:.36}
+.chain small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--fogtext)}
+
+/* Teaspoon: drawn to scale */
+.dots svg{width:100%;max-width:34rem;height:auto;display:block}
+.dots circle{fill:#9FB0BB}
+.dots circle.one{fill:var(--cobalt)}
+
+/* Noise: the hum */
+.hum{max-width:34rem;margin:0 0 2.2rem;padding:1rem 1.1rem;border:1px solid var(--rule);background:#F5F7F7}
+.hum p{font-family:var(--sans);font-size:.9rem;line-height:1.55;margin:0;color:#3A4651}
+.hum .btn{margin-top:.8rem}
+
+/* prev / next */
+.turn{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--serif)}
+.turn a{text-decoration:none;font-style:italic}
+.turn a:hover{text-decoration:underline}
+
+/* about */
+.placeholder{background:#FFF7D6;padding:.8rem 1rem;border-left:3px solid #C9A227;font-family:var(--sans);font-size:.95rem}
+.incomplete{list-style:none;padding:0;margin:.4rem 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-style:italic;color:var(--fogtext)}
+
+/* sources */
+.cited p{padding-left:2rem;text-indent:-2rem;font-size:1rem;line-height:1.6;margin:0 0 .7rem}
+.credits{padding-left:1.1rem}
+.credits li{font-size:.98rem;margin:.35rem 0}
+
+footer{border-top:1px solid var(--rule);padding:1.6rem clamp(1.1rem,4vw,3rem) 2.5rem;font-family:var(--sans);font-size:.82rem;color:var(--fogtext)}
+footer .col p{margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .fogfield,.js .hides .veil{animation:none}
+  .hides .content,.js .hides .veil,.cabinet .frame img{transition:none}
+}
+@media print{
+  .bar,.thumb,.veil,.btn,.turn{display:none!important}
+  .page[hidden]{display:block!important}
+  .hides .content{filter:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="home" href="#home">Weather Without Authors</a>
+  <nav aria-label="Site">
+    <a href="#home" data-nav="home">Words</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#sources" data-nav="sources">Sources</a>
+  </nav>
+</header>
+
+<nav class="thumb" aria-label="Dictionary index">
+  <p>Index</p>
+  <ul>
+    <li><a href="#author">Author</a></li>
+    <li><a href="#autonomous">Autonomous</a></li>
+    <li><a href="#cloud">Cloud</a></li>
+    <li><a href="#ghost">Ghost</a></li>
+    <li><a href="#hallucinate">Hallucinate</a></li>
+    <li><a href="#mist">Mist</a></li>
+    <li><a href="#noise">Noise</a></li>
+    <li><a href="#teaspoon">Teaspoon</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="w-home" data-title="Weather Without Authors: A Devil's Dictionary of AI">
+  <div class="hero">
+    <div class="fogfield" aria-hidden="true"></div>
+    <div class="col">
+      <h1><span>Weather</span><span>Without</span><span>Authors</span></h1>
+      <div class="meta">
+        <p class="sub">A Devil's Dictionary of AI</p>
+        <p class="by">by Nikhil Ashokan</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="lede" style="margin-top:2.6rem">We tend to talk about AI the way we talk about the weather. It lives in the cloud, it hallucinates every so often, and it seems to run on its own without anyone touching it. The trouble with weather is that it has no author, so when something goes wrong, nobody has to answer for it.</p>
+    <p>This dictionary takes eight words that people use for large language models and defines each of them twice. Every entry starts with the polite definition, quoted the way a company or a real dictionary puts it, and then gives a second definition written in the style of Ambrose Bierce's <i>The Devil's Dictionary</i>. Under both, the evidence sits behind a layer of mist, and clearing it shows the people and places the word leaves out.</p>
+
+    <h2>How to read it</h2>
+    <ol class="steps">
+      <li>Pick any word from the index below. The entries can be read in any order.</li>
+      <li>Read the official definition first, then the devil's definition under it.</li>
+      <li>Press <b>Clear the mist</b> to see what the word hides.</li>
+      <li>Every source and image credit is listed on the Sources page.</li>
+    </ol>
+    <p class="note">The site works on a phone or a laptop, and you do not need an account or any software to read it.</p>
+
+    <h2 id="words">The words</h2>
+    <ul class="index">
+      <li><a href="#author"><span class="hw">Author<span class="ps">noun</span></span><span class="dd">Formerly, the person who wrote the book. Now, the dataset that read it.</span></a></li>
+      <li><a href="#autonomous"><span class="hw">Autonomous<span class="ps">adjective</span></span><span class="dd">Working entirely by itself, as long as nobody opens the cabinet.</span></a></li>
+      <li><a href="#cloud"><span class="hw">Cloud<span class="ps">noun</span></span><span class="dd">A warehouse in someone else's town, described from far enough away that it looks like weather.</span></a></li>
+      <li><a href="#ghost"><span class="hw">Ghost<span class="ps">noun</span></span><span class="dd">A worker the software is designed not to show you.</span></a></li>
+      <li><a href="#hallucinate"><span class="hw">Hallucinate<span class="ps">verb</span></span><span class="dd">What a machine is said to do when it is wrong, so that it sounds like it was dreaming instead of guessing.</span></a></li>
+      <li><a href="#mist"><span class="hw">Mist<span class="ps">noun</span></span><span class="dd">What responsibility turns into after it changes hands five times.</span></a></li>
+      <li><a href="#noise"><span class="hw">Noise<span class="ps">noun</span></span><span class="dd">Everything the message does not need, delivered to whoever lives closest.</span></a></li>
+      <li><a href="#teaspoon"><span class="hw">Teaspoon<span class="ps">noun</span></span><span class="dd">A unit of measure chosen because it is small.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="w-about" data-title="About | Weather Without Authors" hidden>
+  <div class="col">
+    <h1 class="headword">About</h1>
+
+    <h2>The assumption</h2>
+    <p>People talk about AI as if it floats somewhere above us. It lives in "the cloud," it "hallucinates," and it runs "autonomously." Underneath all of that language sits one assumption, which is that AI is a kind of weightless intelligence that works on its own.</p>
+
+    <h2>The question</h2>
+    <p>What do the everyday words used to describe large language models hide about the people and places these systems depend on, and what happens to our picture of the technology when each word is redefined to name them?</p>
+
+    <h2>Why a dictionary</h2>
+    <p>I think this assumption lives mostly in vocabulary, since most people meet AI through words like "cloud" and "autonomous" long before they meet any evidence about how it actually works. A dictionary is the form that decides what words mean, and it speaks in a calm, neutral voice with no visible author, which happens to be the same voice AI marketing uses. Borrowing that form let me put the official definition and the evidence on the same page, so the gap between them shows up without my having to argue it.</p>
+    <p>My main model is Ambrose Bierce's <i>The Devil's Dictionary</i> (1911), which borrowed the authority of the dictionary and turned it against the very words it was defining. I also took two ideas from other projects. Kate Crawford and Vladan Joler's <i>Anatomy of an AI System</i> follows a single Amazon Echo back to the mines, workers, and data behind it, and Raymond Williams's <i>Keywords</i> treats each word as having a history that changes along with society, which is where the "Usage" note in each entry comes from. Unlike the cloud, this dictionary has an author, and my name is on every definition in it.</p>
+    <p>The design follows the same idea. The official definitions are set in a plain institutional typeface, the kind used on government and corporate pages, because that is the voice of a sentence nobody signed. The devil's definitions are in an old dictionary serif and signed with my initials. The evidence sits under mist because that is how the words treat it.</p>
+
+    <h2>Where this started</h2>
+    <p>For the Friday sketch I went back through our class archive and noticed that Siddharth Kara's line about accountability vanishing "like morning mist in the Katangan hills" had been picked four separate times, by Ahmed, Praveer, Zander, and me, which was more than any other line. Zander's entry is really where this project came from. He set Kara's mist next to Karen Hao's "cloud" and pointed out that both are weather words with no one standing behind them. Each entry in this dictionary is my attempt to take that observation and test it on one more word.</p>
+
+    <h2>What changed since the proposal</h2>
+    <p>In my proposal the eighth word was "Background," for the neighbors who live next to data centers and hear them all night. After feedback I replaced it with "Noise," because that word let me connect the same harm to Claude Shannon's theory of communication and to the lawsuit in Mount Pleasant. I had also planned to take my own photos and record sound near the Fairwater site, but I could not make the trip before the deadline, so the Cloud and Noise entries use a Creative Commons photo of data center cooling fans instead. <span class="own-note" hidden>The photos for Author, Mist, and Teaspoon are my own.</span></p>
+    <p>I also ended up making the dictionary its own website instead of a Google Site. Google Sites could not put the evidence under mist the way I wanted, and the mist is the main idea of the project.</p>
+
+    <h2>Incomplete</h2>
+    <p>Eight entries was the limit I set for myself, so some words had to wait. The next ones I would add are these:</p>
+    <ul class="incomplete"><li>Agent</li><li>Assistant</li><li>Background</li><li>Learning</li><li>Training</li></ul>
+    <p>A dictionary like this is never really finished, since the industry keeps coming up with new words faster than anyone can define them.</p>
+
+    <h2>Testing</h2>
+    <!-- EDIT THIS: replace the yellow paragraph below with 2 or 3 real sentences about who tested the site and what you changed. Keep the <p> tags, delete class="placeholder". -->
+    <p class="placeholder">[Replace this with your test: "I showed a draft to ___ on their phone. They stopped at ___ and said ___. Because of that I changed ___."]</p>
+  </div>
+</section>
+
+<!-- ============ AUTHOR ============ -->
+<section class="page entry" id="w-author" data-title="Author | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Author</h1>
+      <p class="pron">(AW-thur) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>ChatGPT's models learn partly from "information that is publicly available on the internet." <cite>(OpenAI Help Center)</cite></p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Author,</b> <i>n.</i> Formerly, the person who wrote the book. Now, the dataset that read it.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>"Publicly available" used to mean something a person could find and read for themselves, but in AI training it has come to mean anything a crawler can copy, pirated books included.</p>
+
+    <figure class="single own"><img src="bookshelf.jpg" alt="A bookshelf full of books" loading="lazy"><figcaption>Photo by the author.</figcaption></figure>
+
+    <section class="hides" aria-labelledby="h-author">
+      <h2 id="h-author">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>When a chatbot answers a question, there is no name attached to the sentence it gives you, but that sentence was learned from things real people wrote. In 2023 Alex Reisner of The Atlantic found that a dataset called Books3, which was used to train Meta's LLaMA and other models, held more than 191,000 books copied without permission, and writers were able to search the list and find their own novels inside it. Two years later Anthropic agreed to pay $1.5 billion, about $3,000 per book, to settle a lawsuit from authors over pirated books used to build its Claude models, and a judge approved the settlement in July 2026.</p>
+          <p>Foucault described writing as "a space into which the writing subject constantly disappears." In the literary version of that idea, the author steps aside so the reader can arrive, but in the industrial version the author disappears so that nobody has to pay them. Borges's librarian worried that a library holding every possible sentence would turn the people inside it into phantoms. A training set is close to that library, except that its phantoms have names, and thanks to Reisner you can look them up.</p>
+          <p class="src"><i>Sources:</i> OpenAI, "How ChatGPT and our foundation models are developed." Reisner, "Revealed: The Authors Whose Pirated Books Are Powering Generative AI," The Atlantic, 2023. NBC News, 2025, and Fortune, 2026, on Bartz v. Anthropic. Foucault, "What Is an Author?" Borges, "The Library of Babel."</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#home">Index</a><a href="#autonomous">Autonomous</a></nav>
+  </div>
+</section>
+
+<!-- ============ AUTONOMOUS ============ -->
+<section class="page entry" id="w-autonomous" data-title="Autonomous | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Autonomous</h1>
+      <p class="pron">(aw-TON-uh-mus) <i>adjective</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>Amazon described its checkout-free Just Walk Out stores as running on "computer vision, sensor fusion, and deep learning."</p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Autonomous,</b> <i>adj.</i> Working entirely by itself, as long as nobody opens the cabinet.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>When Amazon launched its crowdwork site in 2005, it named the service Mechanical Turk after an eighteenth-century chess machine that had a man hidden inside it, and Jeff Bezos later described it as "artificial artificial intelligence."</p>
+
+    <figure class="cabinet">
+      <div class="frame">
+        <img class="outside" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tuerkischer_schachspieler_windisch4.jpg?width=960" data-fallback="https://upload.wikimedia.org/wikipedia/commons/8/8b/Tuerkischer_schachspieler_windisch4.jpg" alt="Engraving of the chess-playing Turk, a robed figure seated behind a wooden cabinet with a chessboard on top" loading="lazy">
+        <img class="inside" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Racknitz_-_The_Turk_3.jpg/960px-Racknitz_-_The_Turk_3.jpg" data-fallback="https://upload.wikimedia.org/wikipedia/commons/6/6e/Racknitz_-_The_Turk_3.jpg" alt="Racknitz's cross-section of the Turk, showing a human chess player folded inside the cabinet" loading="lazy">
+      </div>
+      <button class="btn cab" aria-pressed="false">Open the cabinet</button>
+      <figcaption><span class="cap-out">The Turk as the audience saw it. Engraving from Karl Gottlieb von Windisch, 1783. Public domain.</span><span class="cap-in">The Turk as Joseph Racknitz explained it, with the player inside, 1789. Public domain.</span></figcaption>
+      <p class="missing">An image did not load. You can see both engravings on the Sources page links.</p>
+    </figure>
+
+    <section class="hides" aria-labelledby="h-autonomous">
+      <h2 id="h-autonomous">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>In 1770 Wolfgang von Kempelen unveiled a chess-playing machine dressed as a Turkish sultan, and over the following years it toured Europe and beat famous players. In 1789 Joseph Racknitz published an engraving showing how he believed it worked, with a human chess player folded up inside the cabinet.</p>
+          <p>More than two centuries later, the trick is still running. In 2024 Bloomberg reported that Amazon's Just Walk Out stores relied on more than 1,000 workers in India reviewing shopping video, and The Information reported that about 700 of every 1,000 sales needed human review in 2022. Amazon disputed those figures and said the workers were mainly there to train and check the system. That same year, Tesla's Optimus robots served drinks at the company's "We, Robot" event, and Bloomberg reported that some of them were being operated remotely by people. In a way, the joke was in Amazon's own product name the whole time, since the company had already named a service after a machine with a person hiding inside it.</p>
+          <p class="src"><i>Sources:</i> Olson, Bloomberg Opinion, 2024. Business Insider, 2024. Ludlow and Welch, Bloomberg, 2024. Pontin, The New York Times, 2007. Standage, <i>The Turk</i>, 2002.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#author">Author</a><a href="#cloud">Cloud</a></nav>
+  </div>
+</section>
+
+<!-- ============ CLOUD ============ -->
+<section class="page entry" id="w-cloud" data-title="Cloud | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Cloud</h1>
+      <p class="pron">(klowd) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>Microsoft calls its Fairwater data center in Mount Pleasant, Wisconsin, "the world's most powerful AI datacenter."</p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Cloud,</b> <i>n.</i> A warehouse in someone else's town, described from far enough away that it looks like weather.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Network engineers used to draw a cloud on their diagrams for the part of the network they did not need to show in detail, and marketing later turned that blank spot into a place where your files "live."</p>
+
+    <div class="pair">
+      <figure>
+        <p class="tag">What the word suggests</p>
+        <img src="https://coimages.sciencemuseumgroup.org.uk/673/12/large_smg00010987.jpg" alt="Luke Howard's watercolor study of wispy cirrus clouds" loading="lazy">
+        <figcaption>Luke Howard, Cloud study of Cirrus, c. 1803 to 1811. Science Museum Group, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</figcaption>
+        <p class="missing">Image did not load.</p>
+      </figure>
+      <figure>
+        <p class="tag">What it leaves out</p>
+        <img src="https://bplant.org/photos/u/2e4c13944ba8aa247b5be01717cc5b35-2048.jpg" data-fallback="https://bplant.org/photos/u/2e4c13944ba8aa247b5be01717cc5b35-640.jpg" alt="Large cooling fans set under metal grates, part of a data center's air system" loading="lazy">
+        <figcaption>Cooling fans at a Houston data center, 2012. Photo by "I am R." on <a href="https://www.flickr.com/photos/isfullofcrap/7402849136/">Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+        <p class="missing">Image did not load.</p>
+      </figure>
+    </div>
+
+    <section class="hides" aria-labelledby="h-cloud">
+      <h2 id="h-cloud">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>In 1803 Luke Howard gave clouds the names we still use, like cirrus, cumulus, and stratus, and the clouds he was naming were water hanging in a real sky. The cloud on your phone is a building instead, and one of the biggest sits in Mount Pleasant, Wisconsin, less than two hours from this campus. Microsoft says its Fairwater site covers 315 acres, with three buildings totaling 1.2 million square feet and enough fiber inside to circle the Earth four and a half times. It runs workloads for OpenAI and for Microsoft's own Copilot, and Microsoft's announcement calls it an "AI factory," which is a much more honest word than cloud.</p>
+          <p>Tung-Hui Hu argues that the cloud metaphor works by making infrastructure feel as if it is everywhere and nowhere at once. Shannon Mattern makes a related point when she compares today's cloud explorers to the naturalists who once named the clouds, and asks who gets left off the map when the new maps are drawn.</p>
+          <p class="src"><i>Sources:</i> Guthrie, "Inside the world's most powerful AI datacenter," Microsoft, 2025. Hu, <i>A Prehistory of the Cloud</i>, 2015. Mattern, "Cloud and Field," Places Journal, 2016.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#autonomous">Autonomous</a><a href="#ghost">Ghost</a></nav>
+  </div>
+</section>
+
+<!-- ============ GHOST ============ -->
+<section class="page entry" id="w-ghost" data-title="Ghost | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Ghost</h1>
+      <p class="pron">(gohst) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>OpenAI says its models also learn from information that "human trainers" provide or generate. <cite>(OpenAI Help Center)</cite></p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Ghost,</b> <i>n.</i> A worker the software is designed not to show you.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Mary L. Gray and Siddharth Suri gave the name "ghost work" in 2019 to the hidden human labor behind services that are sold as automatic, although long before that, "computer" was a job title held by people.</p>
+
+    <figure class="single">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Bell_Computer_Apparatus_%28LRC-1947-B701_P-51537%29.tiff/lossy-page1-960px-Bell_Computer_Apparatus_%28LRC-1947-B701_P-51537%29.tiff.jpg" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Bell_Computer_Apparatus_(LRC-1947-B701_P-51537).tiff?width=960" alt="Women working as human computers at NACA Langley in 1947, seated at desks with calculating equipment" loading="lazy">
+      <figcaption>Langley's human computers at work, 28 January 1947. Before "computer" meant a machine, it meant a person. NASA Langley Research Center, public domain.</figcaption>
+      <p class="missing">Image did not load.</p>
+    </figure>
+
+    <section class="hides" aria-labelledby="h-ghost">
+      <h2 id="h-ghost">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>Before "computer" meant a machine, it meant a person. Starting in 1935, the NACA lab at Langley hired women as human computers to do the math for its engineers, and most of their names stayed out of the histories for decades. That kind of job never really went away, but it did move somewhere much harder to see.</p>
+          <p>In 2023 TIME reported that OpenAI's contractor Sama paid workers in Nairobi about $1.32 to $2 an hour to read and label descriptions of violence and abuse so that ChatGPT would learn to refuse them. Documents obtained by 60 Minutes in 2024 showed that OpenAI had agreed to pay Sama $12.50 an hour per worker, although Sama disputed parts of the reporting. Josh Dzieza of The Verge worked as an annotator himself and found that workers were told not to talk about the job. When TIME illustrated its story, the picture of the workers was made by an AI image generator, so the people who taught the machine ended up replaced in their own story by a picture the machine made.</p>
+          <p class="src"><i>Sources:</i> Perrigo, TIME, 2023. 60 Minutes, CBS, 2024. Dzieza, The Verge, 2023. Gray and Suri, <i>Ghost Work</i>, 2019. National Park Service, "Places of Hidden Figures."</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#cloud">Cloud</a><a href="#hallucinate">Hallucinate</a></nav>
+  </div>
+</section>
+
+<!-- ============ HALLUCINATE ============ -->
+<section class="page entry" id="w-hallucinate" data-title="Hallucinate | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Hallucinate</h1>
+      <p class="pron">(huh-LOO-suh-nayt) <i>verb</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>"When an artificial intelligence hallucinates, it produces false information." <cite>(Cambridge Dictionary, Word of the Year 2023)</cite></p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Hallucinate,</b> <i>v.</i> What a machine is said to do when it is wrong, so that it sounds like it was dreaming instead of guessing.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Cambridge added this sense in 2023 and named "hallucinate" its Word of the Year, and its own lexicographers said the new meaning showed a growing tendency to anthropomorphise AI.</p>
+
+    <figure class="single">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Goya-Capricho-43.jpg/960px-Goya-Capricho-43.jpg" data-fallback="https://upload.wikimedia.org/wikipedia/commons/e/ee/Goya-Capricho-43.jpg" alt="Goya's etching of a man asleep at his desk while owls and bats gather around him" loading="lazy">
+      <figcaption>Francisco Goya, <i>The Sleep of Reason Produces Monsters</i>, plate 43 of <i>Los Caprichos</i>, c. 1799. Public domain.</figcaption>
+      <p class="missing">Image did not load.</p>
+    </figure>
+
+    <section class="hides" aria-labelledby="h-hallucinate">
+      <h2 id="h-hallucinate">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>A language model does not see anything. It predicts the next likely word from patterns in its training data, and when that prediction turns out to be false, we borrow a word meant for a human mind in trouble. The word ends up doing two jobs at once, because it makes the machine sound like it has an inner life, and it also makes the error sound like an accident of that inner life rather than a result of how the product was built and released. Emily Bender, Timnit Gebru, and their coauthors called these systems "stochastic parrots," meaning they can be fluent without reporting on any world they actually perceive.</p>
+          <p>Goya's etching shows a man asleep at his desk while owls and bats crowd in around him, and its title warns that the sleep of reason produces monsters. With AI, I would argue that the reason that falls asleep is ours, at the moment we start describing a statistics engine as if it dreams.</p>
+          <p class="src"><i>Sources:</i> Cambridge Dictionary, Word of the Year 2023 announcement. The Bookseller, 2023. Bender, Gebru, McMillan-Major, and Mitchell, "On the Dangers of Stochastic Parrots," 2021. Bender and Hanna, <i>The AI Con</i>, 2025.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#ghost">Ghost</a><a href="#mist">Mist</a></nav>
+  </div>
+</section>
+
+<!-- ============ MIST ============ -->
+<section class="page entry" id="w-mist" data-title="Mist | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Mist</h1>
+      <p class="pron">(mist) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Ordinary definition</span>
+      <p>Water so fine it hangs in the air and burns off by mid-morning.</p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Mist,</b> <i>n.</i> What responsibility turns into after it changes hands five times.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Siddharth Kara used the image in <i>Cobalt Red</i> (2023), where he writes that accountability "vanishes like morning mist in the Katangan hills." Four of us picked that same line separately in our class archive.</p>
+
+    <ol class="chain" aria-label="One sack of cobalt ore, followed to the end">
+      <li>A hand-dug pit near Kolwezi<small>Democratic Republic of the Congo</small></li>
+      <li>A local trading depot</li>
+      <li>Trucks across borders to a port</li>
+      <li>A refinery, usually in China</li>
+      <li>Battery cathodes</li>
+      <li>Sealed battery cells</li>
+      <li>The phone or laptop you type to a chatbot on</li>
+    </ol>
+
+    <div class="pair">
+      <figure>
+        <p class="tag">What the industry lists</p>
+        <img class="contain" src="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/DataCenterInfographic_2026.01.21.png" data-fallback="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/DataCenterInfographic_2026.01.21.png" alt="US Geological Survey infographic listing the key minerals used in each part of a data center" loading="lazy">
+        <figcaption>"Key Minerals in Data Centers," developed by Eliza Malakoff, US Geological Survey. Public domain.</figcaption>
+        <p class="missing">Image did not load.</p>
+      </figure>
+      <figure class="own">
+        <p class="tag">Where it ends up</p>
+        <img src="battery.jpg" alt="A phone battery" loading="lazy">
+        <figcaption>The end of the supply chain. Photo by the author.</figcaption>
+      </figure>
+    </div>
+
+    <section class="hides" aria-labelledby="h-mist">
+      <h2 id="h-mist">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>About 70 percent of the world's cobalt comes from the Democratic Republic of the Congo, much of it from around the city of Kolwezi, and some of it is dug by hand by artisanal miners known as <i>creuseurs</i>, which means "diggers." If you follow one sack of their ore, it gets sold at a local trading depot, trucked across borders to a port, refined into cobalt chemicals (usually in China), pressed into battery cathodes, sealed into cells, and finally built into the phones and laptops we use to type to chatbots.</p>
+          <p>At every step the cobalt gets a little lighter, losing the dirt, the sweat, the weight on a miner's back, and eventually the name of the pit it came from, until by the time it reaches a phone it is just one line on a parts list. In 2016 Amnesty International traced this chain from hand-dug mines through a Chinese refiner to battery makers that supplied major electronics brands, and each company along the way was able to point to the one before it. That is what Kara means by mist. The cobalt makes it all the way to the phone, but the responsibility for how it was dug never arrives with it.</p>
+          <p class="src"><i>Sources:</i> Kara, <i>Cobalt Red</i>, 2023. Amnesty International, "This Is What We Die For," 2016. Global Voices, 2026. Crawford and Joler, <i>Anatomy of an AI System</i>, 2018. USGS, "Key Minerals in Data Centers."</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#hallucinate">Hallucinate</a><a href="#noise">Noise</a></nav>
+  </div>
+</section>
+
+<!-- ============ NOISE ============ -->
+<section class="page entry" id="w-noise" data-title="Noise | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Noise</h1>
+      <p class="pron">(noyz) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>In information theory, anything added to a signal on its way from sender to receiver that the sender did not intend. <cite>(After Claude Shannon, 1948)</cite></p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Noise,</b> <i>n.</i> Everything the message does not need, delivered to whoever lives closest.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Noise started out as the crackle and hiss on early telephone lines. In 1948 Claude Shannon drew a box labeled "noise source" into his diagram of communication and turned noise into something that could be measured mathematically, and today we praise a good idea by saying that it "cuts through the noise."</p>
+
+    <div class="pair">
+      <figure>
+        <p class="tag">Noise on paper</p>
+        <img class="contain" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Shannon_communication_system.svg/960px-Shannon_communication_system.svg.png" data-fallback="https://upload.wikimedia.org/wikipedia/commons/f/f3/Shannon_communication_system.svg" alt="Shannon's diagram: information source, transmitter, channel with a noise source, receiver, destination" loading="lazy">
+        <figcaption>Shannon's diagram of a general communication system, 1948. Public domain, Wikimedia Commons.</figcaption>
+        <p class="missing">Image did not load.</p>
+      </figure>
+      <figure>
+        <p class="tag">Noise next door</p>
+        <img src="https://bplant.org/photos/u/2e4c13944ba8aa247b5be01717cc5b35-2048.jpg" data-fallback="https://bplant.org/photos/u/2e4c13944ba8aa247b5be01717cc5b35-640.jpg" alt="Large data center cooling fans under metal grates" loading="lazy">
+        <figcaption>Cooling fans at a Houston data center, 2012. Photo by "I am R." on <a href="https://www.flickr.com/photos/isfullofcrap/7402849136/">Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+        <p class="missing">Image did not load.</p>
+      </figure>
+    </div>
+
+    <div class="hum">
+      <p>Press play to hear a low 40 Hz tone. It is made by your browser, not recorded at Fairwater. On most phone and laptop speakers you will hear very little, even while it is playing. That is the problem in small: a low sound can be there without being picked up.</p>
+      <button class="btn humbtn" aria-pressed="false">Play the hum</button>
+    </div>
+
+    <section class="hides" aria-labelledby="h-noise">
+      <h2 id="h-noise">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>In Shannon's diagram, noise sits outside the message as the thing engineers filter out so that the signal arrives clean. The historian Mara Mills shows that telephone engineers first measured noise as a kind of damage, both to hearing and to the line itself. With AI, the idea has turned back into something physical that people have to live next to.</p>
+          <p>Every chatbot answer passes through a data center that runs all day and all night. In July 2026, three neighbors of Microsoft's Fairwater campus in Mount Pleasant, Wisconsin, filed a class action on behalf of everyone within a mile and a half, which comes to more than 1,000 households. One plaintiff says he switched from third shift to second because he could not sleep, and according to the complaint, much of the "low hum" is low-frequency sound that standard decibel measurements do not register, so local noise rules cannot catch it. Microsoft said neighbors had noticed a tonal humming sound, that the site met local rules, and that it had since put fixes in place. In our class archive, Haochun called AI's material base "background music" for the people who profit from it, and that is close to how the hum works. The answer reaches your screen clean, while the noise stays behind with the neighbors.</p>
+          <p class="src"><i>Sources:</i> Shannon, "A Mathematical Theory of Communication," 1948. Mills, "Deafening: Noise and the Engineering of Communication in the Telephone System," <i>Grey Room</i>, 2011. Redman, Wisconsin Examiner, 2026. WPR, 2026. <i>Ostergaard et al. v. Microsoft Corp.</i>, complaint, E.D. Wis., 2026. Haochun, Lab Notes, 23 Oct. 2026.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#mist">Mist</a><a href="#teaspoon">Teaspoon</a></nav>
+  </div>
+</section>
+
+<!-- ============ TEASPOON ============ -->
+<section class="page entry" id="w-teaspoon" data-title="Teaspoon | Weather Without Authors" hidden>
+  <div class="col">
+    <header>
+      <h1 class="headword">Teaspoon</h1>
+      <p class="pron">(TEE-spoon) <i>noun</i></p>
+    </header>
+    <div class="def official"><span class="lab">Official definition</span>
+      <p>The water used by an average ChatGPT query: "roughly one fifteenth of a teaspoon." <cite>(Sam Altman, "The Gentle Singularity," 2025)</cite></p></div>
+    <div class="def devil"><span class="lab">Devil's definition</span>
+      <p><b>Teaspoon,</b> <i>n.</i> A unit of measure chosen because it is small.</p><span class="sig">N.A.</span></div>
+    <p class="usage"><span class="lab">Usage</span>Altman gave the figure in a June 2025 essay without explaining how it was calculated.</p>
+
+    <figure class="single own"><img src="teaspoon.jpg" alt="A teaspoon of water next to a 500 ml water bottle" loading="lazy"><figcaption>One fifteenth of a teaspoon, and a bottle. Photo by the author.</figcaption></figure>
+
+    <figure class="dots">
+      <svg id="dotgrid" role="img" aria-label="A grid of about 1,580 small dots. One dot, colored blue, stands for one fifteenth of a teaspoon. All the dots together stand for 519 milliliters."></svg>
+      <figcaption>Drawn to scale. The one blue dot is one fifteenth of a teaspoon, about 0.33 ml, which is Altman's figure for a ChatGPT query. All 1,580 dots together make 519 ml, the Washington Post and UC Riverside estimate for one 100-word email from GPT-4. The two numbers do not measure exactly the same thing, which is part of the problem.</figcaption>
+    </figure>
+
+    <section class="hides" aria-labelledby="h-teaspoon">
+      <h2 id="h-teaspoon">What it hides</h2>
+      <button class="btn clear" aria-expanded="false">Clear the mist</button>
+      <div class="body">
+        <div class="veil" aria-hidden="true"></div>
+        <div class="content">
+          <p>One fifteenth of a teaspoon is about a third of a milliliter. A year before Altman's essay, the Washington Post and researchers at UC Riverside estimated that one 100-word email written by GPT-4 used about 519 milliliters of water, which is roughly a bottle, with the amount depending on which state the data center is in. Other writers have since argued that the Post's number is far too high, but even so, the two estimates are more than 1,500 times apart.</p>
+          <p>This entry does not try to pick a winner, because the real point is that the public cannot check either number. Altman gave no method, researchers outside the companies have to estimate from the outside, and when a company does publish a figure, it gets to decide what counts. A teaspoon sounds like something you could hold in your hand, but only the company holds the real number.</p>
+          <p class="src"><i>Sources:</i> Altman, "The Gentle Singularity," 2025. Li, Yang, Islam, and Ren, "Making AI Less 'Thirsty'," 2023. Tom's Hardware and Fortune summaries of the Washington Post estimate, 2024. Masley, critique of the bottle-of-water figure, 2025.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="turn" aria-label="Turn the page"><a href="#noise">Noise</a><a href="#sources">Sources</a></nav>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="page" id="w-sources" data-title="Sources | Weather Without Authors" hidden>
+  <div class="col">
+    <h1 class="headword">Sources</h1>
+    <h2>Works Cited</h2>
+    <div class="cited">
+      <p>Altman, Sam. "The Gentle Singularity." 2025, blog.samaltman.com/the-gentle-singularity.</p>
+      <p>Amnesty International. <i>"This Is What We Die For": Human Rights Abuses in the Democratic Republic of the Congo Power the Global Trade in Cobalt.</i> 2016, www.amnesty.org/en/documents/afr62/3183/2016/en/.</p>
+      <p>Bender, Emily M., et al. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" <i>Proceedings of FAccT 2021</i>, ACM, 2021, doi.org/10.1145/3442188.3445922.</p>
+      <p>Bender, Emily M., and Alex Hanna. <i>The AI Con.</i> Harper, 2025.</p>
+      <p>Bierce, Ambrose. <i>The Devil's Dictionary.</i> 1911. Project Gutenberg, www.gutenberg.org/ebooks/972.</p>
+      <p><i>The Bookseller.</i> "'Hallucinate' Crowned Cambridge Dictionary's 2023 Word of the Year." 2023.</p>
+      <p>Borges, Jorge Luis. "The Library of Babel." 1941. <i>Labyrinths</i>, translated by James E. Irby, New Directions, 1962.</p>
+      <p><i>Business Insider.</i> "Amazon's Just Walk Out Technology Relies on Hundreds of Workers in India Watching You Shop." 2024.</p>
+      <p>Cambridge University Press and Assessment. "'Hallucinate' Is Cambridge Dictionary's Word of the Year 2023." 15 Nov. 2023, www.cambridgeenglish.org/news/view/hallucinate-is-cambridge-dictionarys-word-of-the-year-2023.</p>
+      <p>Crawford, Kate, and Vladan Joler. <i>Anatomy of an AI System.</i> 2018, anatomyof.ai.</p>
+      <p>Dzieza, Josh. "AI Is a Lot of Work." <i>The Verge</i>, 2023.</p>
+      <p>English 178: Writing Machines. Class archive, including constellation entries by Ahmed, Praveer, and Zander. University of Wisconsin-Madison, 2026.</p>
+      <p><i>Fortune.</i> "AI Water Usage, Droughts, ChatGPT, Microsoft." 23 Sept. 2024, fortune.com/2024/09/23/ai-water-usage-droughts-chatgpt-microsoft.</p>
+      <p><i>Fortune</i> / Associated Press. Coverage of the approved Anthropic copyright settlement. 21 July 2026.</p>
+      <p>Foucault, Michel. "What Is an Author?" 1969.</p>
+      <p><i>Global Voices.</i> "Tensions High in DRC, the Global Cobalt Capital, Between Artisanal Miners and Industrial Mining Companies." 29 Jan. 2026.</p>
+      <p>Gray, Mary L., and Siddharth Suri. <i>Ghost Work.</i> Houghton Mifflin Harcourt, 2019.</p>
+      <p>Guthrie, Scott. "Inside the World's Most Powerful AI Datacenter." <i>Official Microsoft Blog</i>, 18 Sept. 2025, blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/.</p>
+      <p>Hao, Karen. <i>Empire of AI.</i> Penguin Press, 2025.</p>
+      <p>Haochun. "Lab Notes: 10/23/2026." English 178: Writing Machines, University of Wisconsin-Madison, 2026.</p>
+      <p>Hu, Tung-Hui. <i>A Prehistory of the Cloud.</i> MIT Press, 2015.</p>
+      <p>Kara, Siddharth. <i>Cobalt Red: How the Blood of the Congo Powers Our Lives.</i> St. Martin's Press, 2023.</p>
+      <p>Li, Pengfei, et al. "Making AI Less 'Thirsty'." arXiv, 2023, arxiv.org/abs/2304.03271.</p>
+      <p>Ludlow, Ed, and David Welch. "Tesla's Optimus Robots Were Remotely Operated at Cybercab Event." <i>Bloomberg</i>, 14 Oct. 2024.</p>
+      <p>Masley, Andy. "I Might Have Found the Specific Way the 'AI Uses a Bottle of Water per Prompt' Statistic Was Miscalculated." 2025.</p>
+      <p>Mattern, Shannon. "Cloud and Field." <i>Places Journal</i>, 2016, placesjournal.org/article/cloud-and-field/.</p>
+      <p>Mills, Mara. "Deafening: Noise and the Engineering of Communication in the Telephone System." <i>Grey Room</i>, no. 43, 2011.</p>
+      <p>National Park Service. "Places of Hidden Figures." www.nps.gov.</p>
+      <p>NBC News. "AI Company Anthropic Agrees to Pay $1.5B to Settle Lawsuit with Authors." 2025.</p>
+      <p>Olson, Parmy. "Amazon's AI Stores Seemed Too Magical. And They Were." <i>Bloomberg Opinion</i>, 3 Apr. 2024.</p>
+      <p>OpenAI. "How ChatGPT and Our Foundation Models Are Developed." <i>OpenAI Help Center</i>, help.openai.com/en/articles/7842364.</p>
+      <p><i>Ostergaard et al. v. Microsoft Corporation.</i> Complaint, U.S. District Court, Eastern District of Wisconsin, 2026.</p>
+      <p>Perrigo, Billy. "OpenAI Used Kenyan Workers on Less Than $2 Per Hour to Make ChatGPT Less Toxic." <i>TIME</i>, 18 Jan. 2023.</p>
+      <p>Pontin, Jason. "Artificial Intelligence, With Help From the Humans." <i>The New York Times</i>, 25 Mar. 2007.</p>
+      <p>Redman, Henry. "Mount Pleasant Residents File Class Action Suit over Microsoft Data Center Noise." <i>Wisconsin Examiner</i>, 2 July 2026.</p>
+      <p>Reisner, Alex. "Revealed: The Authors Whose Pirated Books Are Powering Generative AI." <i>The Atlantic</i>, 2023.</p>
+      <p>Shannon, Claude E. "A Mathematical Theory of Communication." <i>Bell System Technical Journal</i>, vol. 27, 1948.</p>
+      <p>Standage, Tom. <i>The Turk.</i> Walker, 2002.</p>
+      <p>60 Minutes. "Labelers Training AI Say They're Overworked, Underpaid and Exploited." CBS News, 2024.</p>
+      <p><i>Tom's Hardware.</i> "Using GPT-4 to Generate 100 Words Consumes up to 3 Bottles of Water." 2024.</p>
+      <p>Williams, Raymond. <i>Keywords: A Vocabulary of Culture and Society.</i> Oxford UP, 1976.</p>
+      <p>WPR. "Microsoft Sued over Noise Complaints at New Mount Pleasant Data Center." 2026, www.wpr.org/news/microsoft-sued-noise-complaints-at-new-mount-pleasant-data-center.</p>
+    </div>
+
+    <h2>Image credits</h2>
+    <ul class="credits">
+      <li>Karl Gottlieb von Windisch, engraving of Wolfgang von Kempelen's Turk, 1783. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Tuerkischer_schachspieler_windisch4.jpg">Wikimedia Commons</a>.</li>
+      <li>Joseph Racknitz, cross-section of the Turk, 1789. Humboldt University Library. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg">Wikimedia Commons</a>.</li>
+      <li>Luke Howard, Cloud study of Cirrus, c. 1803 to 1811. Science Museum Group, on loan from the Royal Meteorological Society. <a href="https://collection.sciencemuseumgroup.org.uk/objects/co67177/cloud-study-of-cirrus">Collection page</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</li>
+      <li>"Fans, Part of the HVAC System of a Houston Data Center," 19 June 2012. Photo by "I am R." on <a href="https://www.flickr.com/photos/isfullofcrap/7402849136/">Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Used without changes.</li>
+      <li>Langley's human computers at work, 28 January 1947. NASA Langley Research Center. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Bell_Computer_Apparatus_(LRC-1947-B701_P-51537).tiff">Wikimedia Commons</a>.</li>
+      <li>Francisco Goya, <i>The Sleep of Reason Produces Monsters</i>, c. 1799. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Goya-Capricho-43.jpg">Wikimedia Commons</a>.</li>
+      <li>Shannon's diagram of a general communication system. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Shannon_communication_system.svg">Wikimedia Commons</a>.</li>
+      <li>"Key Minerals in Data Centers," developed by Eliza Malakoff, US Geological Survey. Public domain, <a href="https://www.usgs.gov/media/images/key-minerals-data-centers-infographic">USGS</a>.</li>
+      <li class="own-note" hidden>All other photos by Nikhil Ashokan.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="col"><p>Weather Without Authors. Written and signed by Nikhil Ashokan for English 178: Writing Machines, University of Wisconsin-Madison, fall 2026.</p></div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.remove('no-js'); root.classList.add('js');
+
+  /* ---------- fog texture: tileable value noise drawn once ---------- */
+  function fog(size, seed){
+    var c = document.createElement('canvas'); c.width = c.height = size;
+    var ctx = c.getContext('2d'); var img = ctx.createImageData(size, size);
+    var s = seed;
+    function rnd(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    var octaves = [4, 8, 16, 32], amps = [0.55, 0.27, 0.12, 0.06], grids = [];
+    for (var o = 0; o < octaves.length; o++){
+      var n = octaves[o], g = [];
+      for (var i = 0; i < n * n; i++) g.push(rnd());
+      grids.push(g);
+    }
+    function smooth(t){ return t * t * (3 - 2 * t); }
+    for (var y = 0; y < size; y++){
+      for (var x = 0; x < size; x++){
+        var v = 0;
+        for (var k = 0; k < octaves.length; k++){
+          var n2 = octaves[k], g2 = grids[k];
+          var fx = x / size * n2, fy = y / size * n2;
+          var x0 = Math.floor(fx), y0 = Math.floor(fy);
+          var tx = smooth(fx - x0), ty = smooth(fy - y0);
+          var x1 = (x0 + 1) % n2, y1 = (y0 + 1) % n2;
+          var a = g2[y0 * n2 + x0], b = g2[y0 * n2 + x1], cc = g2[y1 * n2 + x0], d = g2[y1 * n2 + x1];
+          v += amps[k] * ((a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + d * tx) * ty);
+        }
+        var alpha = Math.max(0, Math.min(1, (v - 0.32) * 2.1));
+        var p = (y * size + x) * 4;
+        img.data[p] = 240; img.data[p + 1] = 243; img.data[p + 2] = 244; img.data[p + 3] = Math.round(alpha * 235);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
+  try { root.style.setProperty('--fog', 'url(' + fog(256, 1789) + ')'); } catch (e) {}
+
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = document.querySelectorAll('[data-nav], .thumb a');
+  function route(){
+    var id = (location.hash || '#home').slice(1);
+    var target = document.getElementById('w-' + id);
+    if (!target){
+      var el = document.getElementById(id);
+      target = (el && el.closest('.page')) || document.getElementById('w-home');
+    }
+    pages.forEach(function(p){ p.hidden = (p !== target); });
+    document.title = target.getAttribute('data-title') || document.title;
+    Array.prototype.forEach.call(navLinks, function(a){
+      var key = a.getAttribute('data-nav') || a.getAttribute('href').slice(1);
+      var on = ('w-' + key === target.id);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (id === 'words'){ document.getElementById('words').scrollIntoView(); }
+    else { window.scrollTo(0, 0); setTimeout(function(){ window.scrollTo(0, 0); }, 0); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- clear the mist ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.hides'), function(box){
+    var btn = box.querySelector('.clear'), veil = box.querySelector('.veil');
+    function toggle(){
+      var open = box.classList.toggle('clear-sky');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Let the mist back in' : 'Clear the mist';
+    }
+    btn.addEventListener('click', toggle);
+    if (veil) veil.addEventListener('click', function(){ if (!box.classList.contains('clear-sky')) toggle(); });
+  });
+
+  /* ---------- open the cabinet ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.cabinet'), function(fig){
+    var b = fig.querySelector('.cab');
+    b.addEventListener('click', function(){
+      var open = fig.classList.toggle('open');
+      b.setAttribute('aria-pressed', open ? 'true' : 'false');
+      b.textContent = open ? 'Close the cabinet' : 'Open the cabinet';
+    });
+  });
+
+  /* ---------- images: try a fallback, then say so ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('img'), function(img){
+    function fail(){
+      var fb = img.getAttribute('data-fallback');
+      if (fb && !img.dataset.tried){ img.dataset.tried = '1'; img.src = fb; return; }
+      var fig = img.closest('figure');
+      if (fig && fig.classList.contains('own')) fig.classList.add('gone');
+      else if (fig) fig.classList.add('img-missing');
+    }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0 && img.src) fail();
+  });
+
+  /* ---------- your own photos: show the credit line only if one exists ---------- */
+  ['bookshelf.jpg', 'battery.jpg', 'teaspoon.jpg'].forEach(function(src){
+    var probe = new Image();
+    probe.onload = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.own-note'), function(n){ n.hidden = false; });
+    };
+    probe.src = src;
+  });
+
+  /* ---------- teaspoon, drawn to scale ---------- */
+  var svg = document.getElementById('dotgrid');
+  if (svg){
+    var total = 1580, cols = 60, gap = 8, r = 2.4, rows = Math.ceil(total / cols);
+    var NS = 'http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox', '0 0 ' + (cols * gap) + ' ' + (rows * gap));
+    for (var i = 0; i < total; i++){
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (i % cols) * gap + gap / 2);
+      c.setAttribute('cy', Math.floor(i / cols) * gap + gap / 2);
+      c.setAttribute('r', i === 0 ? r + 0.9 : r);
+      if (i === 0) c.setAttribute('class', 'one');
+      svg.appendChild(c);
+    }
+  }
+
+  /* ---------- the hum ---------- */
+  var humBtn = document.querySelector('.humbtn'), ac = null, osc = null, gain = null, timer = null;
+  function stopHum(){
+    if (!osc) return;
+    var t = ac.currentTime;
+    gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(0, t + 0.6);
+    osc.stop(t + 0.65); osc = null; clearTimeout(timer);
+    humBtn.textContent = 'Play the hum'; humBtn.setAttribute('aria-pressed', 'false');
+  }
+  if (humBtn){
+    humBtn.addEventListener('click', function(){
+      if (osc){ stopHum(); return; }
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        osc = ac.createOscillator(); gain = ac.createGain();
+        osc.type = 'sine'; osc.frequency.value = 40;
+        gain.gain.value = 0; osc.connect(gain); gain.connect(ac.destination);
+        var t = ac.currentTime; osc.start(t); gain.gain.linearRampToValueAtTime(0.5, t + 0.8);
+        humBtn.textContent = 'Stop the hum'; humBtn.setAttribute('aria-pressed', 'true');
+        timer = setTimeout(stopHum, 12000);
+      } catch (e) { humBtn.textContent = 'Sound is not available in this browser'; }
+    });
+    window.addEventListener('hashchange', stopHum);
+  }
+})();
+</script>
+</body>
+</html>
